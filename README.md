@@ -13,11 +13,13 @@ A simple, production-ready serverless API built with [SST v3](https://sst.dev/),
 ### Installation
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
 2. **Start local development:**
+
    ```bash
    npm run dev
    ```
@@ -42,34 +44,36 @@ All endpoints return JSON responses with the following structure:
 
 ### Available Endpoints
 
-| Method | Path | Description | Request Body | Response |
-|--------|------|-------------|--------------|----------|
-| `GET` | `/health` | Health check | None | `{ status: "healthy", timestamp: string, version: string }` |
-| `GET` | `/items` | List all items | None | `{ items: Item[], count: number }` |
-| `GET` | `/items/{id}` | Get specific item | None | `{ item: Item }` |
-| `POST` | `/items` | Create new item | `CreateItemInput` | `{ item: Item }` |
-| `DELETE` | `/items/{id}` | Delete item | None | `{ message: string, id: string }` |
+| Method   | Path          | Description       | Request Body      | Response                                                    |
+| -------- | ------------- | ----------------- | ----------------- | ----------------------------------------------------------- |
+| `GET`    | `/health`     | Health check      | None              | `{ status: "healthy", timestamp: string, version: string }` |
+| `GET`    | `/items`      | List all items    | None              | `{ items: Item[], count: number }`                          |
+| `GET`    | `/items/{id}` | Get specific item | None              | `{ item: Item }`                                            |
+| `POST`   | `/items`      | Create new item   | `CreateItemInput` | `{ item: Item }`                                            |
+| `DELETE` | `/items/{id}` | Delete item       | None              | `{ message: string, id: string }`                           |
 
 ### Data Models
 
 #### Item
+
 ```typescript
 interface Item {
-  id: string;           // UUID v4
-  name: string;         // 1-100 characters
+  id: string; // UUID v4
+  name: string; // 1-100 characters
   description?: string; // Optional, max 500 characters
-  tags?: string[];      // Optional array, max 10 tags
-  createdAt: string;    // ISO timestamp
-  updatedAt: string;    // ISO timestamp
+  tags?: string[]; // Optional array, max 10 tags
+  createdAt: string; // ISO timestamp
+  updatedAt: string; // ISO timestamp
 }
 ```
 
 #### CreateItemInput
+
 ```typescript
 interface CreateItemInput {
-  name: string;         // Required, 1-100 characters
+  name: string; // Required, 1-100 characters
   description?: string; // Optional, max 500 characters
-  tags?: string[];      // Optional, max 10 tags
+  tags?: string[]; // Optional, max 10 tags
 }
 ```
 
@@ -78,11 +82,13 @@ interface CreateItemInput {
 ### Using cURL
 
 1. **Health Check:**
+
    ```bash
    curl https://your-function-url/health
    ```
 
 2. **Create an Item:**
+
    ```bash
    curl -X POST https://your-function-url/items \
      -H "Content-Type: application/json" \
@@ -94,11 +100,13 @@ interface CreateItemInput {
    ```
 
 3. **List All Items:**
+
    ```bash
    curl https://your-function-url/items
    ```
 
 4. **Get Specific Item:**
+
    ```bash
    curl https://your-function-url/items/{item-id}
    ```
@@ -111,6 +119,7 @@ interface CreateItemInput {
 ### Response Examples
 
 **Successful Item Creation:**
+
 ```json
 {
   "success": true,
@@ -128,6 +137,7 @@ interface CreateItemInput {
 ```
 
 **Validation Error:**
+
 ```json
 {
   "success": false,
@@ -169,6 +179,7 @@ npm run build
 ### Local Development
 
 When running `npm run dev`, SST will:
+
 - Start a local development environment
 - Deploy your infrastructure to AWS
 - Enable live Lambda development with hot reload
@@ -177,22 +188,26 @@ When running `npm run dev`, SST will:
 ### Environment Variables
 
 The Lambda function automatically receives these environment variables:
+
 - `TABLE_NAME`: DynamoDB table name
 - `AWS_REGION`: AWS region
 
 ## 🚀 Deployment
 
 ### Development
+
 ```bash
 npm run dev
 ```
 
 ### Production
+
 ```bash
 npm run deploy --stage production
 ```
 
 ### Cleanup
+
 ```bash
 npm run remove
 ```
